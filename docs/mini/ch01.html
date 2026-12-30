@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1장. 무엇을 만들지 정하기 - 작은 게시판으로 배우는 프로젝트 문서 작성 - 최소판</title>
+<meta name="description" content="팀 프로젝트에서 쓰는 문서를 작은 게시판 예시를 보며 하나씩 채우는 교안입니다. 빈 양식과 작성 예시가 함께 있습니다.">
+<meta property="og:title" content="1장. 무엇을 만들지 정하기 - 작은 게시판으로 배우는 프로젝트 문서 작성 - 최소판"><meta property="og:description" content="팀 프로젝트에서 쓰는 문서를 작은 게시판 예시를 보며 하나씩 채우는 교안입니다. 빈 양식과 작성 예시가 함께 있습니다.">
+<meta property="og:image" content="https://sinaboro.github.io/project-docs-guide/images/B_ERD.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%231b8a8f%27/%3E%3Ctext%20x%3D%2712%27%20y%3D%2716%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%3E%EB%AC%B8%EC%84%9C%3C/text%3E%3C/svg%3E">
+<script>
+if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+</script>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f2a37;--acc:#1b8a8f;--acc2:#1f6096;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--out:#fbfbf3;--link:#0969da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2312;--noteline:#c77a12;--code:#1b222b;--out:#1d1f16;--link:#58a6ff;--acc2:#1b8a8f}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo b{color:var(--acc)}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}.heroimg img{max-width:760px;width:100%}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+p.where{margin:18px 0 -8px;font-size:14px;color:var(--sub)}p.where b{color:#1d5fa8;margin-right:6px}p.where b.cmd{color:#374151}
+.file,.out{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
+background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,"Malgun Gothic",monospace}
+.out{background:#6b6b4e;color:#fff;width:max-content}
+.file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
+.file+pre,.out+pre{border-top-left-radius:0;margin-top:6px}.file+pre{border-top-right-radius:0}
+.out+pre{background:var(--out)}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre{line-height:1.55}pre code{display:block;background:none;padding:0;font-size:14px;line-height:1.55}
+pre code.hljs{padding:0!important;background:none!important}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer;opacity:.85}.copy:hover{opacity:1}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:38px;margin:0 0 10px;line-height:1.25}.hero h1 b{color:var(--acc)}
+.hero p{margin:6px 0;color:#c9d4e0;max-width:780px}.hero p strong{color:#fff}.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:var(--acc);color:#fff}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:36px 0 8px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 18px}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.toc a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--line)}
+.toc a:hover{border-color:var(--acc)}
+.toc img{width:96px;height:58px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.toc .noimg{width:96px;height:58px;border-radius:6px;background:var(--code);flex:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl b{font-family:Consolas,monospace}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:600px){.hero h1{font-size:28px}.toc{grid-template-columns:1fr}}
+
+aside{margin:16px 0;padding:10px 16px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 11%,var(--card))}
+aside p{margin:0}aside span{color:var(--c);font-weight:700;margin-right:4px}
+.key{--c:#d97f00}.tip{--c:#1e78c8}.warn{--c:#d9363e}.note{--c:#7a8691}.qa{--c:#2e8b57}
+.ex{background:var(--acc2);color:#fff;font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px 8px 0 0;margin:20px 0 0}
+.ex+pre{margin-top:0;border-radius:0 0 8px 8px}
+.pre-tree,.pre-md{white-space:pre-wrap}
+.doc-ex{border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:0 0 8px 8px;background:var(--card);padding:6px 18px 12px;margin:0 0 22px}
+.doc-ex h3{margin-top:16px}article h4{font-size:16px;color:var(--sub);margin:18px 0 6px}
+td.lb{background:var(--code);font-weight:700}tr.blank td{height:40px}
+.draw{display:grid;place-items:center;height:180px;margin:14px 0;border:2px dashed var(--line);border-radius:8px;color:var(--sub);font-size:14px}
+.draw::after{content:"종이나 그림 도구에 그려 보세요"}
+li.chk{list-style:none;margin-left:-20px}figure svg{background:#fff;border:1px solid var(--line);border-radius:8px;height:auto}
+article h2[id],article h3[id]{scroll-margin-top:70px}.book{margin-top:28px}
+.toc .noimg{display:grid;place-items:center;color:var(--sub);font-size:14px;font-weight:700}
+.side b{display:block;padding:0 10px 6px;color:var(--sub);font-size:13px}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><b>프로젝트</b> 문서 작성</a><span class="sp"></span>
+<a class="btn hide-s" href="../mini/ch00.html">처음부터</a>
+<a class="btn" href="../index.html#chapters">목차</a>
+<a class="btn" href="../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EB%AC%B8%EC%84%9C%EC%9E%91%EC%84%B1_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88_%EC%B5%9C%EC%86%8C%ED%8C%90.pdf" target="_blank">PDF</a>
+<a class="btn" href="https://github.com/sinaboro/project-docs-guide" target="_blank">GitHub</a>
+</div></header>
+<div class="doc">
+<nav class="side"><b>최소판</b><a href="ch00.html">0장 시작하기</a><a href="ch01.html" class=on>1장 무엇을 만들지 정하기</a><a href="ch02.html">2장 화면과 데이터 정하기</a><a href="ch03.html">3장 화면과 서버의 약속, API</a><a href="ch04.html">4장 개발하고 확인하기</a><a href="ch05.html">5장 README와 발표</a><a href="app.html">부록 확인 문제 풀이</a><div class="pdf"><a href="../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EB%AC%B8%EC%84%9C%EC%9E%91%EC%84%B1_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88_%EC%B5%9C%EC%86%8C%ED%8C%90.pdf" target="_blank">📕 PDF 교안 (인쇄용)</a></div><div class="pdf"><a href="../full/ch00.html">전체판 교안 보기 →</a></div></nav>
+<article>
+<select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 시작하기</option><option value="ch01.html" selected>1장 무엇을 만들지 정하기</option><option value="ch02.html">2장 화면과 데이터 정하기</option><option value="ch03.html">3장 화면과 서버의 약속, API</option><option value="ch04.html">4장 개발하고 확인하기</option><option value="ch05.html">5장 README와 발표</option><option value="app.html">부록 확인 문제 풀이</option></select>
+<h1>1장. 무엇을 만들지 정하기</h1>
+<h2 id="s1">학습 목표</h2>
+<ul>
+<li>10일 안에 끝낼 수 있는 크기로 주제를 정할 수 있습니다.</li>
+<li>요구사항을 한 줄에 하나씩 쓸 수 있습니다.</li>
+</ul>
+<h2 id="s2">1-1. 작게 정하기</h2>
+<p class="keep">프로젝트가 끝나지 않는 가장 흔한 까닭은 <b>처음에 너무 크게 잡는 것</b>입니다. 테이블 2~4개, 화면 3~4개가 알맞습니다.</p>
+<div class="tbl"><table><thead><tr><th style="text-align:left">너무 큰 주제</th><th style="text-align:left">알맞게 줄인 주제</th></tr></thead><tbody><tr><td style="text-align:left">인스타그램 같은 SNS</td><td style="text-align:left">우리 반 학생이 글과 댓글을 남기는 게시판</td></tr><tr><td style="text-align:left">배달 앱</td><td style="text-align:left">가게 하나의 메뉴를 보고 주문을 저장하는 화면</td></tr><tr><td style="text-align:left">일정 관리 서비스</td><td style="text-align:left">할 일을 적고, 끝낸 일에 표시하는 목록</td></tr></tbody></table></div>
+<p>설계서의 첫 부분에는 네 가지와 맡은 일을 적습니다.</p>
+<div class="ex">작성 예시 - 프로젝트 설계서 (게시판)</div><div class="doc-ex"><h3>1. 소개와 역할</h3><div class="tbl"><table><colgroup><col style="width:20.0%"><col style="width:80.0%"></colgroup><tbody><tr><td class=lb>한 줄 소개</td><td>우리 반 학생이 글과 댓글을 남기는 게시판</td></tr><tr><td class=lb>사용 기술</td><td>React, FastAPI 또는 Spring Boot, MySQL</td></tr><tr><td class=lb>완성 기준</td><td>글을 쓰고, 읽고, 댓글을 달고, 지울 수 있다</td></tr><tr><td class=lb>만들지 않을 것</td><td>로그인, 사진 올리기, 검색</td></tr></tbody></table></div><div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:70.0%"></colgroup><thead><tr><th style="text-align:left">이름</th><th style="text-align:left">맡은 일</th></tr></thead><tbody><tr><td>한여름</td><td>글 API, ERD</td></tr><tr><td>정가을</td><td>글 목록과 글쓰기 화면</td></tr><tr><td>오겨울</td><td>댓글 API와 글 상세 화면, 발표</td></tr></tbody></table></div></div>
+<aside class="warn"><p><span>■ 주의</span> <b>로그인은 나중에</b></p>로그인은 생각보다 어렵고, 없어도 핵심 기능을 보여 줄 수 있습니다. 목록 보기를 먼저 끝낸 뒤에 넣으세요.</aside>
+<h2 id="s3">1-2. 실습 - 우리 팀 주제</h2>
+<div class="tbl"><table><colgroup><col style=width:30%><col style=width:70%></colgroup><thead><tr><th style="text-align:left">항목</th><th style="text-align:left">우리 팀</th></tr></thead><tbody><tr class=blank><td style="text-align:left">한 줄 소개 (누가 무엇을 하는)</td><td style="text-align:left"></td></tr><tr class=blank><td style="text-align:left">완성 기준 (무엇이 되면 성공)</td><td style="text-align:left"></td></tr><tr class=blank><td style="text-align:left">만들지 않을 것</td><td style="text-align:left"></td></tr></tbody></table></div>
+<h2 id="s4">1-3. 요구사항 쓰기</h2>
+<p class="keep">요구사항은 <b>프로그램이 지켜야 할 규칙</b>입니다. 두 가지 문장 틀만 쓰면 됩니다.</p>
+<div class="tbl"><table><thead><tr><th style="text-align:left">문장 틀</th><th style="text-align:left">예</th></tr></thead><tbody><tr><td style="text-align:left">누가 무엇을 <b>할 수 있다</b></td><td style="text-align:left">누구나 글 목록을 최신순으로 볼 수 있다</td></tr><tr><td style="text-align:left">무엇이면 <b>할 수 없다</b></td><td style="text-align:left">제목이 비어 있으면 저장할 수 없다</td></tr></tbody></table></div>
+<p class="keep">잘 쓴 요구사항은 해 보고 O, X로 답할 수 있습니다. "편해야 한다", "예뻐야 한다"는 답할 수 없으므로 고칩니다.</p>
+<div class="tbl"><table><thead><tr><th style="text-align:left">우선순위</th><th style="text-align:left">뜻</th></tr></thead><tbody><tr><td style="text-align:left">상</td><td style="text-align:left">없으면 시연할 수 없다</td></tr><tr><td style="text-align:left">중</td><td style="text-align:left">있어야 하지만 없어도 시연은 된다</td></tr><tr><td style="text-align:left">하</td><td style="text-align:left">시간이 남으면 만든다</td></tr></tbody></table></div>
+<div class="ex">작성 예시 - 프로젝트 설계서 (게시판)</div><div class="doc-ex"><h3>2. 요구사항</h3><div class="tbl"><table><colgroup><col style="width:11.8%"><col style="width:64.7%"><col style="width:12.7%"><col style="width:10.8%"></colgroup><thead><tr><th style="text-align:left">번호</th><th style="text-align:left">요구사항</th><th style="text-align:left">우선순위</th><th style="text-align:left">확인</th></tr></thead><tbody><tr><td>R01</td><td>누구나 글 목록을 최신순으로 볼 수 있다.</td><td>상</td><td>O</td></tr><tr><td>R02</td><td>이름, 제목, 내용을 적어 글을 쓸 수 있다.</td><td>상</td><td>O</td></tr><tr><td>R03</td><td>이름, 제목, 내용 중 하나라도 비어 있으면 저장할 수 없다.</td><td>상</td><td>O</td></tr><tr><td>R04</td><td>글을 누르면 내용과 댓글을 볼 수 있다.</td><td>상</td><td>O</td></tr><tr><td>R05</td><td>글 하나에 댓글을 여러 개 쓸 수 있다.</td><td>중</td><td>O</td></tr><tr><td>R06</td><td>글을 지울 수 있고, 글을 지우면 댓글도 함께 지워진다.</td><td>중</td><td>O</td></tr><tr><td>R07</td><td>글을 고칠 수 있다.</td><td>하</td><td>X</td></tr></tbody></table></div><p>R07은 시간이 모자라 만들지 못했다. 우선순위가 "하"라서 시연에는 문제가 없다.</p></div>
+<p>"확인" 칸은 <b>개발이 끝난 뒤</b> 직접 해 보고 채웁니다. 처음에는 비워 둡니다.</p>
+<h2 id="s5">1-4. 실습 - 요구사항 다섯 줄</h2>
+<p class="keep">할 수 있는 일 세 줄, 할 수 없는 일 두 줄을 적어 봅니다.</p>
+<div class="tbl"><table><colgroup><col style=width:10%><col style=width:74%><col style=width:16%></colgroup><thead><tr><th style="text-align:left">번호</th><th style="text-align:left">요구사항</th><th style="text-align:center">우선순위</th></tr></thead><tbody><tr class=blank><td style="text-align:left">R01</td><td style="text-align:left"></td><td style="text-align:center"></td></tr><tr class=blank><td style="text-align:left">R02</td><td style="text-align:left"></td><td style="text-align:center"></td></tr><tr class=blank><td style="text-align:left">R03</td><td style="text-align:left"></td><td style="text-align:center"></td></tr><tr class=blank><td style="text-align:left">R04</td><td style="text-align:left"></td><td style="text-align:center"></td></tr><tr class=blank><td style="text-align:left">R05</td><td style="text-align:left"></td><td style="text-align:center"></td></tr></tbody></table></div>
+<p>옆 사람과 바꿔 읽고 헷갈리는 문장을 고친 뒤 <code>1_프로젝트 설계서_양식</code>에 옮깁니다.</p>
+<h2 id="s6">확인 문제</h2>
+<ol>
+<li>"사용하기 편한 게시판을 만든다"를 확인할 수 있는 완성 기준으로 고치세요.</li>
+<li>"글을 쓰고 댓글을 단다"를 요구사항 두 개로 나누세요.</li>
+</ol>
+<nav class="pager"><a href="ch00.html"><small>← 이전</small>0장 시작하기</a><a class="next" href="ch02.html"><small>다음 →</small>2장 화면과 데이터 정하기</a></nav>
+</article></div>
+<footer>작은 게시판으로 배우는 프로젝트 문서 작성 - 최소판 · 강사 김대철 · <a href="https://github.com/sinaboro/project-docs-guide">GitHub</a></footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  if(window.hljs && !/language-(text|plaintext)/.test(el.className)){ try{ hljs.highlightElement(el); }catch(e){} }
+  var b=document.createElement('button'); b.className='copy'; b.textContent='복사';
+  b.onclick=function(){                       // 코드 상자의 글자를 그대로 클립보드에 복사
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      b.textContent='복사됨'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500);
+    });
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

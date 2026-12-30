@@ -77,8 +77,9 @@ CSS = """
 h4{color:#4b5563;font-size:10pt;margin:4mm 0 1.2mm;break-after:avoid}.doc{border-left:.8mm solid #9db7d1;padding-left:4mm;margin:0 0 5mm}.doc h3{margin-top:4mm}.draw{border:1px dashed #9aa5b1;height:75mm;margin:2mm 0 4mm;break-inside:avoid}
 figure img[src*="%EB%B0%9C%ED%91%9C"]{max-height:205mm}.one{padding-left:7mm}
 """
-def build(src, OUT, TITLE, name, sub, files, got):
-    P.SHORT = TITLE; at = lambda n: got[n]
+def chapters_html(src, got):
+    """원고 하나를 [(장 제목, HTML)] 로 바꾼다. 웹 교안(build_site.py)도 같이 쓴다."""
+    at = lambda n: got[n]
     def doc(which, title):
         d = next(v for (stem, folder), v in got.items() if folder == f"예시_{which}" and v.title == title)
         return f'<div class="ex">작성 예시 - {title} ({which})</div><div class="doc">{"".join(d.b)}</div>'
@@ -96,11 +97,19 @@ def build(src, OUT, TITLE, name, sub, files, got):
         return readme(a[1]) if a[0] == "README" else doc(*a)
     md = (ROOT / "docs" / src).read_text(encoding="utf-8")
     chs = [(m[1], m[2]) for m in re.finditer(r"^# (.+?)\n(.*?)(?=^# \d+장|^# 부록|\Z)", md, re.M | re.S)]
-    css = P.CSS + CSS + (".toc a{padding-top:.75mm;padding-bottom:.75mm}.toc a.c{padding:1.6mm 0 1mm}" if "최소판" in src else "") + "@page cover{size:A4;margin:0}\n" + P.page_css("toc", "목차"); body = ""; heads = []
+    out = []
     for n, (t, txt) in enumerate(chs):
-        css += P.page_css(f"c{n}", t); h = re.sub(r"<p(?: class=\"?keep\"?)?>\{\{(.+?)\}\}</p>", fill, P.convert(txt, f"c{n}")); assert "{{" not in h, t
+        h = re.sub(r"<p(?: class=\"?keep\"?)?>\{\{(.+?)\}\}</p>", fill, P.convert(txt, f"c{n}")); assert "{{" not in h, t
         for col, w in WIDE.items(): h = h.replace(f'<table><thead><tr><th style="text-align:left">{col}</th>', f'<table><colgroup>{"".join(f"<col style=width:{x}%>" for x in w)}</colgroup><thead><tr><th style="text-align:left">{col}</th>')
         h = h.replace("아래의 연결 설정을 넣고", ("4-2" if "최소판" in src else "6-2") + "의 연결 설정을 넣고")
+        out.append((t, h))
+    return out
+
+def build(src, OUT, TITLE, name, sub, files, got):
+    P.SHORT = TITLE; chs = chapters_html(src, got)
+    css = P.CSS + CSS + (".toc a{padding-top:.75mm;padding-bottom:.75mm}.toc a.c{padding:1.6mm 0 1mm}" if "최소판" in src else "") + "@page cover{size:A4;margin:0}\n" + P.page_css("toc", "목차"); body = ""; heads = []
+    for n, (t, h) in enumerate(chs):
+        css += P.page_css(f"c{n}", t)
         heads.append((1, t)); heads += [(2, re.sub("<.*?>", "", x)) for x in re.findall(r"<h2>(.*?)</h2>", h)]
         body += f'<section style="page:c{n}"><h1 class="ch">{t}</h1>{h}</section>'
     k = iter(range(1, 999)); body = re.sub(r'<(h1 class="ch"|h2)>', lambda m: f'<{m[1]} id="h{next(k)}">', body)

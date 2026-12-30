@@ -2,6 +2,8 @@
 
 학생 프로젝트에서 쓰는 문서의 교안, 빈 양식, 작성 예시입니다. 화면은 React, 서버는 FastAPI 또는 Spring Boot, DB는 MySQL을 기준으로 했습니다.
 
+**웹 교안: https://sinaboro.github.io/project-docs-guide/** (PC·휴대폰에서 장별로 읽기, 코드 복사 단추)
+
 ## 먼저 읽을 것
 
 둘 중 하나만 골라 봅니다. 교안을 보면서 아래 양식을 채웁니다.
@@ -45,6 +47,6 @@
 
 `tools`의 스크립트는 [shopping-mall-erd](https://github.com/sinaboro/shopping-mall-erd) 저장소를 **이 폴더 바로 옆에** `shopping-mall-erd`라는 이름으로 받아 두어야 실행됩니다. Chrome 또는 Edge도 필요하고, 발표 자료는 PowerPoint가 있는 Windows에서만 만들 수 있습니다.
 
-교안의 글은 `docs/교안.md`(전체판)와 `docs/교안_최소판.md`를, 강사명은 `tools/make_pdf.py`의 `AUTHOR`를 고친 뒤 `python tools/make_pdf.py`를 실행하면 PDF가 다시 만들어집니다. 처음 한 번 `pip install pymupdf`가 필요합니다. 예시 내용은 Word 파일을 만드는 코드에서 가져옵니다.
+교안의 글은 `docs/교안.md`(전체판)와 `docs/교안_최소판.md`를, 강사명은 `tools/make_pdf.py`의 `AUTHOR`를 고친 뒤 `python tools/make_pdf.py`를 실행하면 PDF가 다시 만들어집니다. 이어서 `python tools/build_site.py`를 실행하면 웹 교안(`docs/index.html`, `docs/mini/`, `docs/full/`)이 다시 만들어지고, push하면 사이트가 바뀝니다. 처음 한 번 `pip install pymupdf`가 필요합니다. 예시 내용은 Word 파일을 만드는 코드에서 가져옵니다.
 
 `tools/docs.py`(Word, README)와 `tools/slides.py`(발표 자료)를 고친 뒤 실행하면 양식과 쇼핑몰 예시가 함께 다시 만들어집니다. 직접 고친 파일은 덮어쓰므로 주의하세요. 게시판 예시는 `tools/board.py`로, 최소판은 `tools/mini.py`로 만듭니다. 쇼핑몰 예시의 테이블 정의는 옆 폴더 `shopping-mall-erd`에서 가져옵니다.
